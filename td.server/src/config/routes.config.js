@@ -38,17 +38,17 @@ const routes = (router) => {
     router.post('/api/token/refresh', auth.refresh);
 
     router.get('/api/threatmodel/repos', threatmodelController.repos);
-    router.get('/api/threatmodel/:organisation/:repo/branches', threatmodelController.branches);
-    router.get('/api/threatmodel/:organisation/:repo/:branch/models', threatmodelController.models);
-    router.get('/api/threatmodel/:organisation/:repo/:branch/:model/data', threatmodelController.model);
+    router.get('/api/threatmodel/:organisation/:repo(*)/branches', threatmodelController.branches);
+    router.get('/api/threatmodel/:organisation/:repo(*)/:branch/models', threatmodelController.models);
+    router.get('/api/threatmodel/:organisation/:repo(*)/:branch/:model/data', threatmodelController.model);
 
-    router.post('/api/threatmodel/:organisation/:repo/:branch/createBranch', threatmodelController.createBranch);
+    router.post('/api/threatmodel/:organisation/:repo(*)/createBranch', threatmodelController.createBranch);
 
     // removed because of security denial of service concerns (denial of models)
     //router.delete('/api/threatmodel/:organisation/:repo/:branch/:model', threatmodelController.deleteModel);
 
-    router.post('/api/threatmodel/:organisation/:repo/:branch/:model/create', threatmodelController.create);
-    router.put('/api/threatmodel/:organisation/:repo/:branch/:model/update', threatmodelController.update);
+    router.post('/api/threatmodel/:organisation/:repo(*)/:branch/:model/create', threatmodelController.create);
+    router.put('/api/threatmodel/:organisation/:repo(*)/:branch/:model/update', threatmodelController.update);
 
     // Google Drive routes
     router.get('/api/googleproviderthreatmodel/folders', googleProviderThreatmodelController.folders);

@@ -3,8 +3,12 @@ import api from './api.js';
 const resource = '/api/threatmodel';
 
 const extractRepoParts = (fullRepoName) => {
-    const org = fullRepoName.split('/')[0];
-    const repo = fullRepoName.replace(`${org}/`, '');
+    const firstSlash = fullRepoName.indexOf('/');
+    if (firstSlash === -1) {
+        return { org: fullRepoName, repo: '' };
+    }
+    const org = fullRepoName.substring(0, firstSlash);
+    const repo = fullRepoName.substring(firstSlash + 1);
     return { org, repo };
 };
 

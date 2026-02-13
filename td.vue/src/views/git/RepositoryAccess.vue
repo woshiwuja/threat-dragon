@@ -66,7 +66,7 @@ export default {
         onRepoClick(repoName) {
             this.$store.dispatch(repoActions.selected, repoName);
             const params = Object.assign({}, this.$route.params, {
-                repository: repoName
+                repository: encodeURIComponent(repoName)
             });
             this.$router.push({ name: `${this.providerType}Branch`, params, query: this.$route.query });
         },

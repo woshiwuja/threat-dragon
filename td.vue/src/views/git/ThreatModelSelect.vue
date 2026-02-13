@@ -48,9 +48,10 @@ export default {
         if (this.provider !== this.$route.params.provider) {
             this.$store.dispatch(providerActions.selected, this.$route.params.provider);
         }
-        
-        if (this.repoName !== this.$route.params.repository) {
-            this.$store.dispatch(repoActions.selected, this.$route.params.repository);
+
+        const routeRepoName = decodeURIComponent(this.$route.params.repository);
+        if (this.repoName !== routeRepoName) {
+            this.$store.dispatch(repoActions.selected, routeRepoName);
         }
 
         if (this.branch !== this.$route.params.branch) {
@@ -62,7 +63,7 @@ export default {
     methods: {
         selectBranchClick() {
             this.$store.dispatch(branchActions.clear);
-            this.$router.push({ name: 'gitBranch', params: { provider: this.provider, repository: this.repoName }});
+            this.$router.push({ name: 'gitBranch', params: { provider: this.provider, repository: encodeURIComponent(this.repoName) }});
         },
         selectRepoClick() {
             this.$store.dispatch(repoActions.clear);
@@ -72,6 +73,7 @@ export default {
             await this.$store.dispatch(tmActions.fetch, threatmodel);
             const params = Object.assign({}, this.$route.params, { threatmodel });
             this.$store.dispatch(tmActions.selected, this.selectedModel);
+            params.repository = encodeURIComponent(this.repoName);
             this.$router.push({ name: `${this.providerType}ThreatModel`, params });
         },
         newThreatModel() {
@@ -96,6 +98,7 @@ export default {
             const params = Object.assign({}, this.$route.params, {
                 threatmodel: newTm.summary.title
             });
+            params.repository = encodeURIComponent(this.repoName);
             this.$router.push({ name: `${this.providerType}ThreatModelEdit`, params });
         }
     }

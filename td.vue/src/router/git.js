@@ -3,6 +3,7 @@ import { providerTypes } from '@/service/provider/providerTypes';
 const providerType = providerTypes.git;
 
 // While state is maintained via Vuex, this will allow for deep-linking of threat models
+// The repository parameter uses (.*) to capture paths with slashes (e.g., org/repo/subproject)
 export const gitRoutes = [
     {
         path: `/${providerType}/:provider/repository`,
@@ -10,42 +11,42 @@ export const gitRoutes = [
         component: () => import(/* webpackChunkName: "repository-access" */ '../views/git/RepositoryAccess.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/branch`,
+        path: `/${providerType}/:provider/:repository(.*)/branch`,
         name: `${providerType}Branch`,
         component: () => import(/* webpackChunkName: "branch-access" */ '../views/git/BranchAccess.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/threatmodels`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/threatmodels`,
         name: `${providerType}ThreatModelSelect`,
         component: () => import(/* webpackChunkName: "threatmodel-select" */ '../views/git/ThreatModelSelect.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/:threatmodel`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/:threatmodel`,
         name: `${providerType}ThreatModel`,
         component: () => import(/* webpackChunkName: "threatmodel" */ '../views/ThreatModel.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/new`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/new`,
         name: `${providerType}NewThreatModel`,
         component: () => import(/* webpackChunkName: "new-threatmodel" */ '../views/NewThreatModel.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/:threatmodel/create`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/:threatmodel/create`,
         name: `${providerType}ThreatModelCreate`,
         component: () => import(/* webpackChunkName: "threatmodel-edit" */ '../views/ThreatModelEdit.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/:threatmodel/edit`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/:threatmodel/edit`,
         name: `${providerType}ThreatModelEdit`,
         component: () => import(/* webpackChunkName: "threatmodel-edit" */ '../views/ThreatModelEdit.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/:threatmodel/edit/:diagram`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/:threatmodel/edit/:diagram`,
         name: `${providerType}DiagramEdit`,
         component: () => import(/* webpackChunkName: "diagram-edit" */ '../views/DiagramEdit.vue')
     },
     {
-        path: `/${providerType}/:provider/:repository/:branch/:threatmodel/report`,
+        path: `/${providerType}/:provider/:repository(.*)/:branch/:threatmodel/report`,
         name: `${providerType}Report`,
         component: () => import(/* webpackChunkName: "report-model" */ '../views/ReportModel.vue')
     }

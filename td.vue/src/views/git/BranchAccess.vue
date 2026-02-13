@@ -74,8 +74,9 @@ export default {
             this.$store.dispatch(providerActions.selected, this.$route.params.provider);
         }
 
-        if (this.repoName !== this.$route.params.repository) {
-            this.$store.dispatch(repoActions.selected, this.$route.params.repository);
+        const routeRepoName = decodeURIComponent(this.$route.params.repository);
+        if (this.repoName !== routeRepoName) {
+            this.$store.dispatch(repoActions.selected, routeRepoName);
         }
 
         this.$store.dispatch(branchActions.fetch, 1);
